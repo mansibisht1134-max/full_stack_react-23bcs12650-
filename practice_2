@@ -1,0 +1,117 @@
+// App.js
+import React, { useState } from "react";
+
+const App = () => {
+  // State to hold the list of books
+  const [books, setBooks] = useState([
+    { title: "The Great Gatsby", author: "F. Scott Fitzgerald" },
+    { title: "1984", author: "George Orwell" },
+    { title: "To Kill a Mockingbird", author: "Harper Lee" },
+  ]);
+
+  // State for search query
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // State for new book input
+  const [newBook, setNewBook] = useState({ title: "", author: "" });
+
+  // Handle adding a new book
+  const handleAddBook = (e) => {
+    e.preventDefault();
+    if (newBook.title && newBook.author) {
+      setBooks([...books, newBook]);
+      setNewBook({ title: "", author: "" });
+    }
+  };
+
+  // Handle removing a book by index
+  const handleRemoveBook = (index) => {
+    const updatedBooks = books.filter((_, i) => i !== index);
+    setBooks(updatedBooks);
+  };
+
+  // Filter books based on search query
+  const filteredBooks = books.filter(
+    (book) =>
+      book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      book.author.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>Library Management</h1>
+
+      {/* Search Box */}
+      <input
+        type="text"
+        placeholder="Search by title or author"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        style={{ padding: "8px", width: "300px", marginBottom: "20px" }}
+      />
+
+      {/* Add Book Form */}
+      <form onSubmit={handleAddBook} style={{ marginBottom: "20px" }}>
+        <input
+          type="text"
+          placeholder="Book Title"
+          value={newBook.title}
+          onChange={(e) => setNewBook({ ...newBook, title: e.target.value })}
+          style={{ padding: "8px", marginRight: "10px" }}
+        />
+        <input
+          type="text"
+          placeholder="Author"
+          value={newBook.author}
+          onChange={(e) => setNewBook({ ...newBook, author: e.target.value })}
+          style={{ padding: "8px", marginRight: "10px" }}
+        />
+        <button type="submit" style={{ padding: "8px 16px" }}>
+          Add Book
+        </button>
+      </form>
+
+      {/* Book List */}
+      <ul style={{ listStyleType: "none", padding: 0 }}>
+        {filteredBooks.length > 0 ? (
+          filteredBooks.map((book, index) => (
+            <li
+              key={index}
+              style={{
+                marginBottom: "10px",
+                padding: "10px",
+                border: "1px solid #ccc",
+                borderRadius: "6px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                width: "400px"
+              }}
+            >
+              <span>
+                <strong>{book.title}</strong> by {book.author}
+              </span>
+              <button
+                onClick={() => handleRemoveBook(index)}
+                style={{
+                  backgroundColor: "red",
+                  color: "white",
+                  border: "none",
+                  padding: "5px 10px",
+                  borderRadius: "4px",
+                  cursor: "pointer",
+                }}
+              >
+                Remove
+              </button>
+            </li>
+          ))
+        ) : (
+          <p>No books found.</p>
+        )}
+      </ul>
+    </div>
+  );
+};
+
+export default App;
